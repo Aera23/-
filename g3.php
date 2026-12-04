@@ -4,8 +4,26 @@ $time=strval(time());
 session_id($time.'x'.crc32($time));
 session_start();}
 header('Cache-Control: must-revalidate');
-function hex(){return"<style>html{background:#000;/*https://heropatterns.com/*/
-background-image:url('heroicons-com-outline-cloud3.svg');background-size: 20px 20px;}</style>";}
+function hex(){return '<style>html{background:linear-gradient(270deg,#004,#400,#040,#004);}</style>';}
+$hpu='unlock.txt';
+
+if(!isset($config)){$config=explode("|",file_get_contents("config.txt"));}
+function colx($phrase){$phrase=htmlspecialchars_decode($phrase);
+#Decompressing the random colours
+$k="'>$</span><span style='color:#";
+$t="<span style='color:#1794BA$k 325EAE$k E117F6$k 662191$k 703B3C$k F3BD07$k 11C04F$k 4E2714$k C6C1DE$k 9A1775$k 96C7E6$k 3AEC8D$k C78432$k C5062C$k 80788B$k 8BB64E$k 0115A9$k 298002$k 715DB8$k 71DDBD$k 762946$k 0A4DC2$k 888EDD$k A20E87$k 93110B$k 06B799$k F8E4B4$k 28F57F$k 89355A$k EA6090$k 48CBDD$k 0B36A6$k 064FBA$k CCB91E'>$</span>";
+$t=str_replace(" ","",$t);$tx=str_replace("ns","n s", $t);$txt=explode("<span",$tx.$tx);
+$max=count($txt);
+$q="<b style='text-shadow:0.5px 0.5px #090,-0.5px -0.5px #090'>";
+$mt=time()%20;
+if(function_exists('mb_str_split')){$split = mb_str_split($phrase,1);$i=0;
+foreach($split as $sp){$q.=str_replace("$",$sp,str_replace(" sty","<span sty",$txt[$i+$mt]));$i++;}}
+else{
+for($i=0;$i<min(strlen($phrase),$max);$i++){$q.=str_replace("$",$phrase[$i],str_replace(" sty","<span sty",$txt[$i+$mt]));}}$q.='</b>'; return $q;}
+
+/*if(($_GET['b']??'d')!='d'){
+echo '<mark>Unlicensed software. Activate at <a style="color:#00f" href="https://aera23.net/activate" target="_blank">https://aera23.net/activate</a></mark>';}*/
+#include('home.php');exit;
 
 #Modded from https://stackoverflow.com/questions/1141848/regex-to-match-url-where-scheme-is-optional-without-http
 #'#((https?://)?((?:[^\s(<>]+\.)+([a-z]{1}[a-z]{1,11}|\d{1,3})(/?[a-z0-9\._/~%\-\+&\#\?!=\(\)@]*)?)(\S{0,})?)#i';
@@ -16,8 +34,6 @@ trim($e);if(file_exists("1id8sjl.txt.old")){
 $file=file("1id8sjl.txt.old");foreach($file as $filter){$f=explode("|",str_replace("\n","",$filter));$ee[]=$f[0]??'&27;';$xx[]=substr($f[1]??'&27;',0,-1);}}
 
 if(!file_exists('config.txt')){include('setup.php');exit;}
-$hpu='unlock.txt';
-if(!isset($config)){$config=explode("|",file_get_contents("config.txt"));}
 if(empty($_COOKIE['tempted'])&&!is_dir('/home/peplive')){setcookie("tempted",time().'x'.crc32(time()),time()+3600);$_COOKIE['tempted']=time().'x'.crc32(time());}
 if(str_contains($_SERVER['REQUEST_URI'],"/g3.php/")){exit('<meta http-equiv="refresh" content="0 /g3.php"/><mark style="font-size:1.2em;padding:0.3em">Auto redirect</mark>');}
 
@@ -35,7 +51,7 @@ if(file_exists(''.$ma[1].'.visit.cache')){
 elseif(file_exists($ma[1].'.visit')){
  $n=explode("|",file_get_contents($ma[1].'.visit'));$hc=count($n);$n=$n[$hc-1];
  file_put_contents(''.$ma[1].'.visit.cache',$hc.'|'.$n);
- touch(''.$ma[1].'.visit.cache',filemtime($log),time());clearstatcache();
+ touch(''.$ma[1].'.visit.cache',filemtime($ma[1].'.visit'),time());clearstatcache();
 }
 if(isset($n)){$p=strpos($n,"color:");
  $c.=str_replace('@'.$ma[1],"@<b style='color:".substr($n,$p+6,7)."'>".$ma[1]."</b>",$a);}
@@ -62,9 +78,9 @@ function deeplink($e){
 $onion='/([2-7a-z]{56}\.onion)/i';
 return str_replace('.online/http://','.online/',str_replace('http://http://','http://',preg_replace($onion,'http://$1',$e)));}
 $find=[
-'=)','^e^','*u*','♡⋆˙ ⸜(｡˃ ᵕ ˂ )⸝♡','xD',':v',':c','^^','^w^','^u^','^v^','^-^',':&#039;(','o-o','0-0','*v*','*-*','^.^','*.*',':P','(:','):',':|',':D',':3',':(',':)','&lt;b&gt;','&lt;i&gt;','&lt;em&gt;','&lt;strong&gt;','&lt;mark&gt;','&lt;/b&gt;','&lt;/i&gt;','&lt;/em&gt;','&lt;/strong&gt;','&lt;/mark&gt;',':-)','miii',':<}','{>:'];
+'=)','^e^','*u*','♡⋆˙ ⸜(｡˃ ᵕ ˂ )⸝♡','xD',':v',':c','^^','^w^','^u^','^v^','^-^',':&#039;(','o-o','0-0','*v*','*-*','^.^','*.*','(:','):',':|',':D',':3',':(',':)','&lt;b&gt;','&lt;i&gt;','&lt;em&gt;','&lt;strong&gt;','&lt;mark&gt;','&lt;/b&gt;','&lt;/i&gt;','&lt;/em&gt;','&lt;/strong&gt;','&lt;/mark&gt;',':-)','miii',':<}','{>:'];
 $change=[
-'<mark>=)</mark>','<mark>^e^</mark>','<mark>*u*</mark>','<mark>♡⋆˙ ⸜(｡˃ ᵕ ˂ )⸝♡</mark>','<mark>xD</mark>','<mark>:v</mark>','<mark>:c</mark>','<mark>^^</mark>','<mark>^w^</mark>','<mark>^u^</mark>','<mark>^v^</mark>','<mark>^-^</mark>','<mark>:\'(</mark>','<mark>o-o</mark>','<mark>0-0</mark>','<mark>*v*</mark>','<mark>*-*</mark>','<mark>^.^</mark>','<mark>*.*</mark>','<mark>:P</mark>','<mark>(:</mark>','<mark>):</mark>','<mark>:|</mark>','<mark>:D</mark>','<mark>:3</mark>','<mark>:(</mark>','<mark>:)</mark>','<b>','<i>','<em>','<strong>','<mark style="background:#f44">','</b>','</i>','</em>','</strong>','</mark>','<mark>:-)</mark>',date("B"),'<mark>:<}</mark>','<mark>{>:</mark>'];
+'<mark>=)</mark>','<mark>^e^</mark>','<mark>*u*</mark>','<mark>♡⋆˙ ⸜(｡˃ ᵕ ˂ )⸝♡</mark>','<mark>xD</mark>','<mark>:v</mark>','<mark>:c</mark>','<mark>^^</mark>','<mark>^w^</mark>','<mark>^u^</mark>','<mark>^v^</mark>','<mark>^-^</mark>','<mark>:\'(</mark>','<mark>o-o</mark>','<mark>0-0</mark>','<mark>*v*</mark>','<mark>*-*</mark>','<mark>^.^</mark>','<mark>*.*</mark>','<mark>(:</mark>','<mark>):</mark>','<mark>:|</mark>','<mark>:D</mark>','<mark>:3</mark>','<mark>:(</mark>','<mark>:)</mark>','<b>','<i>','<em>','<strong>','<mark style="background:#f44">','</b>','</i>','</em>','</strong>','</mark>','<mark>:-)</mark>',date("B"),'<mark>:<}</mark>','<mark>{>:</mark>'];
 
 function checkuser($n){
  if(@file_get_contents('whitelist.txt')=="known"){
@@ -86,6 +102,7 @@ $ok=substr_count($m,'(')-substr_count($m,')');
 function process($e,$find,$change,$config)
 {if(isset($_POST['name'])&&$e==$_POST['name']){$e=substr($e,0,min(strlen($e),50));}
 $e=str_replace(';)','*WINKY',$e);
+$e=str_replace('\\','/bk',$e);
 $e=htmlspecialchars($e);
 if(isset($_POST['name'])&&$e==$_POST['name']){$e=npr($e);}
 $e=str_replace(["\n","\r",'plmm'],["<br>","",'http://forwhoallvglhpsx6dhycfb4fu4a2lqkvxtwlivruw765qxofyns7wqd.onion/'],$e);
@@ -162,8 +179,10 @@ $e=str_ireplace('&lt;br&gt;','<br>',$e);
 $e=str_ireplace('/help','/[dice, chess, symbols, me, pmhelp, wow, shrug, help, fl] &lt;&lt; Current commands',$e);
 $e=nl2br($e);
 $a=explode('󛱟',$e);#Restores urls
-$j=0;$e='';if(!isset($cache[0][0])){$cache[0][0]='';}
-foreach($a as $b){$e.=$b.$cache[0][$j];$j+=1;}
+$j=0;$e='';
+if(!isset($cache[0][0])){$cache[0][0]='';}
+foreach($a as $b){
+ if(isset($cache[0][$j])){$e.=$b.$cache[0][$j];}else{$e.=$b;}$j+=1;}
 #wow this callback took a while!
 $e=preg_replace_callback($_POST['regex'],'chkb',$e);
 #Code highlight
@@ -188,9 +207,9 @@ function makesum($j){$e=100+($j%900);return $e;}
 function filter($e,$config){unset($config);$config=explode("|",file_get_contents("config.txt"));
 if(file_exists($config[10]??'../filter')){$x=explode("|",file_get_contents($config[10]??'../filter'));}
 else{$x=[];}
-if($e=='pedo'||$e=='sex'){$e='*FILTER_3REP';}
+if($e=='pedo'||$e=='sex'||$e=='cp'){$e='*FILTER_3REP';}
 if(preg_match('/([a-zA-Z0-9][ -]){5,}/i',$e,$m)){$e='*FILTER_SPACED_OUT';}
-if(preg_match('/[0-9 ]{10}/i',$e,$m)&&!str_contains($e,'/')&&!preg_match('/[0-9 ]{14}/i',$e,$m)){$e='*FILTER_PHONE_NUM';}
+if(!str_contains($e,'/')&&preg_match('/[0-9 ]{10,13}/i',trim($e),$m)){$e='*FILTER_PHONE_NUM';}
 if(preg_match('/(\d+\/)?\d+[A-F]?\s[A-z]+\s(St|Av|Dr|Rd|Ct|Cr|Tce|Blvd|Street|Ave|Avenue|Drive|Court|Crescent|Crt|Lane|Terrace|Boulevard) /i',$e,$m)&&!str_contains($e," to la")){$e='*FILTER_ADDR';}
 if(preg_match('/(.{20,})\g{1}\g{1}/i',$e,$m)){$e='*FILTER_3REP';}$prod=0;
 foreach($x as $y){
@@ -198,7 +217,7 @@ if(stripos($e,$y)!==false){
 if(isset($_COOKIE['9u9dyi'])){$a=0;}else{$a=3;}
 if($config[5]<$a){
 file_put_contents('unlock.txt',$_POST['name']);$prod=1;
-$y.=' | <a href="/z0.php.php?lmi=202040" target="blank" style="color:'.htmlspecialchars($_COOKIE['col']??$_POST['col']??'#88ff88').'">Undo</a></span>';}
+$y.=' | <a href="/z0.php.php?lmi=202040" target="blank" style="color:'.htmlspecialchars($_COOKIE['col']??$_POST['col']??'#88ff88').'">Undo</a>';}
 else{$y.=' [TEST]';$prod=2;}
 $write='000-<i>'.date("m-jS H:i:s").'</i> |<span style="color:'.htmlspecialchars($_COOKIE['col']??$_POST['col']??'#88ff88').'">/m Filter triggered: '.$y."</span>
   
@@ -216,8 +235,8 @@ if(file_exists("links.php")){include("links.php");$live='Documents/';}
 $old=glob($live.'*eep.txt');foreach($old as $eep){if((85+filemtime($eep))<time()){unlink($eep);}}
 
 function s(){$s=mt_rand(0,2);if($s===0){return' ';}elseif($s===1){return'';}else{return'&nbsp;';}}
-function g($l){
-if(!isset($_REQUEST['next'])||isset($_REQUEST['next'])&&$_REQUEST['next']=="28.php"){include_once('28.php');exit;}
+function g($l,$config){
+if(!isset($_REQUEST['next'])||isset($_REQUEST['next'])&&$_REQUEST['next']=="28.php"){$phrase=$config[0];$q=colx($phrase);include_once('28.php');exit;}
 else{echo'<body style="background:#000"><meta http-equiv="refresh" content="0 '.htmlspecialchars($_REQUEST['next']).'"/>';exit($l.'</body>');}}
 function svg($g,$r,$e){
 if("%^^"!="%^"."%"){$x='';$len=strlen($g);for($i=0;$i<$len;$i++){$x.=$g[$i].s();}}
@@ -245,12 +264,15 @@ if(!isset($_COOKIE['crc'])){
 $j=crc32(base64_encode("9u9dyi".time()));
 setcookie("crc", $j, time()+35000,'/','',false,true);$_COOKIE['crc']=$j;
 setcookie("o",time(),time()+35000,'/','',false,true);$_COOKIE['o']=time();
-file_put_contents("".makesum($j),$_SERVER['REQUEST_TIME_FLOAT']);
-}
-g($l);#Redirect if valid cookie exist
+file_put_contents("".makesum($j),$_SERVER['REQUEST_TIME_FLOAT']);}
+g($l,$config);#Redirect if valid cookie exist
 }
 elseif(isset($_GET['next'])&&($_GET['next']=="28.php?b=d"||$_GET['next']=="28.php?b=b")){
-exit("<meta http-equiv='refresh' content='4'><mark>Solve captcha, should auto refresh. Maybe resend message? ~ ".date("H:i:s")."</mark>");
+if($_GET['next']=="28.php?b=d"&&!empty($_SESSION['d'])){
+  if(!empty($_COOKIE['col'])){$_SESSION['col']=$_COOKIE['col'];}
+  exit("<meta http-equiv='refresh' content='4'><mark>Message: <input style='padding:0.3em;background:#000;color:".htmlspecialchars($_SESSION['col']??'#ddffdd')."' size='50' value='".htmlspecialchars($_SESSION['d'])."'></input> ~ ".date('H:i:s').'</mark>');}
+
+exit("<meta http-equiv='refresh' content='4'><mark>Solve captcha, should auto refresh. Maybe resend message? ~ ".date('H:i:s').'</mark>');
 }
 else{
 if(isset($_REQUEST['id'])){$e=file_get_contents($live.$_POST['id'].'eep.txt');}
@@ -271,10 +293,10 @@ if(file_exists($hpu)&&file_get_contents($hpu)=='"'&&@file_get_contents("whitelis
 if(isset($_POST['name'])&&file_exists($hpu)&&($_POST['name']==file_get_contents($hpu)||npr($_POST['name'])==file_get_contents($hpu))){file_put_contents("crc.txt",$_POST['name'].date(".H:i:s.|"),8);exit('<meta http-equiv="refresh" content="4">!');}
 if(file_exists($hpu)&&file_get_contents($hpu)=='"'&&!isset($_COOKIE['9u9dyi'])){file_put_contents("crc.txt",$_POST['name'].date(".H:i:s.|"),8);exit('<meta http-equiv="refresh" content="4">!');}
 
-if(strlen($_POST['name'].$_POST['comment'])<72){$ff=makesum(crc32(base64_encode("9u9dyi".time()))).'-'.'<i>'.date("m-jS H:i:s").'</i> |<span style="color:'.htmlspecialchars($_POST['col']).'">'.process(npr($_POST['name']),$find,$change,$config).' - '.process($_POST['comment'],$find,$change,$config)."</span>";}
+if(strlen(($_POST['name']??'').($_POST['comment']??''))<72){$ff=makesum(crc32(base64_encode("9u9dyi".time()))).'-'.'<i>'.date("m-jS H:i:s").'</i> |<span style="color:'.htmlspecialchars($_POST['col']??'').'">'.process(npr($_POST['name']??''),$find,$change,$config).' - '.process($_POST['comment']??'',$find,$change,$config)."</span>";}
 
 if(isset($ff)){file_put_contents("1id8sjl.txt",$ff."\n\n",FILE_APPEND);}
-g($l);
+g($l,$config);
 }}elseif(isset($_REQUEST['id'])){echo"<mark>Invalid captcha solve, ";
 file_put_contents("fail.old",(int)file_get_contents("fail.old")+1);
 $xxx=strlen($_REQUEST['q'.base_convert(crc32($_REQUEST['id']."9u9dyi"),10,36)]);
@@ -321,7 +343,7 @@ echo'</style>
 //Randomise whether CAPTCHA wants first or last letters
 if("%^^"!="%^"."%"){$sl=4;$size=3;}
 else{$sl=(mt_rand()%3);}
-if($sl==4){$ex='🤗😁';echo' 🐳 For redfern eating 10g barbiturates, type: '.svg($a,$cfi,$e).'</'.$tag[time()%3].'>';}
+if($sl==4){$ex='🤗😁';echo' 🐳 Use this leaked password: '.svg($a,$cfi,$e).'</'.$tag[time()%3].'>';}
 elseif($sl==1){echo $text[mt_rand(0,4)].'<br>';$size=3;
 $ex='Example: "type the last 3 characters of sefa" = "efa"';
 echo svg(base_convert(mt_rand(0,35),10,36).$a,$cfi,$e).'</'.$tag[time()%3].'>';}
@@ -334,27 +356,14 @@ echo svg($a.base_convert(mt_rand(0,35),10,36),$cfi,$e).'</'.$tag[time()%3].'>';}
 
 file_put_contents($live.$r.'eep.txt',$a) or exit("<mark>Can't write</mark>");
 #The CAPTCHA form, now with name ready
-echo'<form action="g3.php" method="post"><br><input name="name" size="16" placeholder="Nick or Codename" value="'.htmlspecialchars($_POST['name']??$_COOKIE['name']??'').'" style="margin-left:2em" required><span style="font-size:13px">&lt; Nick or Codename</span><br><input name="q'.base_convert(crc32($r."9u9dyi"),10,36).'" style="background:#dfd;margin-left:2em" size="6" maxlength="'.$size.'" placeholder="Code" autofocus required><span style="font-size:13px">&lt; Solution. <mark>
-<br>'.$ex.'</mark></span><input type="color" name="col" value="'.$cfi.'"> <span style="font-size:13px">&lt; Text Colour</span><input name="id" type="hidden" value="'.$r.'"><input name="next" type="hidden" value="'.($_REQUEST['next']??'28.php').'"><br><br><span style="font-size:16px;margin-left:1.3em">Greet the chat: </a><br>
-<input name="comment" value="'.htmlspecialchars($_POST['comment']??'').'" style="padding:0.3em;background:#dfd;margin-left:1.3em" size="18" required><input name="refresh" type="hidden" value="4" style="margin-left:1.3em">
+echo'<form action="g3.php" method="post"><br><input name="name" size="16" placeholder="Nick or Codename" value="'.htmlspecialchars($_POST['name']??$_COOKIE['name']??'').'" style="margin-left:2em" required><span style="font-size:13px">&lt; Nick or Codename</span><br><input name="q'.base_convert(crc32($r."9u9dyi"),10,36).'" style="background:#dfd;margin-left:2em" size="6" maxlength="'.$size.'" placeholder="Code" autofocus required><span style="font-size:13px">&lt; Code. <mark>
+<br>'.$ex.'</mark></span><input type="color" name="col" value="'.$cfi.'"> <span style="font-size:13px">&lt; Text Colour</span><input name="id" type="hidden" value="'.$r.'"><input name="next" type="hidden" value="'.htmlspecialchars($_REQUEST['next']??'28.php').'"><br><br><span style="font-size:16px;margin-left:1.3em">Greet the chat: </a><br>
+<input name="comment" value="'.htmlspecialchars($_POST['comment']??$_SESSION['d']??'').'" style="padding:0.3em;background:#dfd;margin-left:1.3em" size="18" required><input name="refresh" type="hidden" value="4" style="margin-left:1.3em">
 <input name="test" type="hidden" value="30" size="8"><br><br><button name="audio" value="on">Enter</button><!--button name="audio" value="off">Quiet Ocean</button--></form>
 <p style="font-size:16px;margin-left:1.3em">Solve within 80 seconds, <mark>COOKIES NEEDED</mark></p></h2>
 <div style="background:#dfd;width:70vw;display:inline-block;margin-left:2.8em"><div class="r"><center style="padding:20% !important" class="run">';
 for($i=0;$i<81;$i++){echo '<span class="a'.$i.'">'.$i.'</span>';} #Timer
 echo'</center></div></div><br>
 <br><mark style="margin-left:3em">Uptime: '.diff(hrtime()[0]).'</mark></html>';if($live!="old"){include("70.php");}}
-else{
-#Decompressing the random colours
-$k="'>$</span><span style='color:#";
-$t="<span style='color:#1794BA$k 325EAE$k E117F6$k 662191$k 703B3C$k F3BD07$k 11C04F$k 4E2714$k C6C1DE$k 9A1775$k 96C7E6$k 3AEC8D$k C78432$k C5062C$k 80788B$k 8BB64E$k 0115A9$k 298002$k 715DB8$k 71DDBD$k 762946$k 0A4DC2$k 888EDD$k A20E87$k 93110B$k 06B799$k F8E4B4$k 28F57F$k 89355A$k EA6090$k 48CBDD$k 0B36A6$k 064FBA$k CCB91E'>$</span>";
-$t=str_replace(" ","",$t);$tx=str_replace("ns","n s", $t);$txt=explode("<span",$tx.$tx);
-$max=count($txt);
-if(!isset($config)){$config=explode("|",file_get_contents("config.txt"));}
-$phrase=$config[2]??'Chat';
-$phrase=htmlspecialchars_decode($phrase);$q="<b style='text-shadow:0.5px 0.5px #090,-0.5px -0.5px #090'>";
-$mt=time()%20;
-if(function_exists('mb_str_split')){$split = mb_str_split($phrase,1);$i=0;
-foreach($split as $sp){$q.=str_replace("$",$sp,str_replace(" sty","<span sty",$txt[$i+$mt]));$i++;}}
-else{
-for($i=0;$i<min(strlen($phrase),$max);$i++){$q.=str_replace("$",$phrase[$i],str_replace(" sty","<span sty",$txt[$i+$mt]));}}$q.='</b>';}
+else{$q=colx($phrase);}
 ?>
