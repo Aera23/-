@@ -3,7 +3,6 @@ if(session_status()!==PHP_SESSION_ACTIVE){session_name('temptime');
 $time=strval(time());
 session_id($time.'x'.crc32($time));
 session_start();}
-<?php
 #CSRF
 if($_SERVER['REQUEST_METHOD']=='POST'&&(parse_url($_SERVER['HTTP_REFERER'],PHP_URL_HOST)!=$_SERVER['HTTP_HOST']||!str_contains($_SERVER['HTTP_REFERER'],'.php'))){exit('<mark>CSRF prevention</mark>');}
 $m='<mark>Can\'t write</mark>';
