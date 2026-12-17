@@ -1,5 +1,5 @@
 <?php
-if(session_status()!==PHP_SESSION_ACTIVE){session_name('temptime');
+if(session_status()!==PHP_SESSION_ACTIVE){session_name('tempted');
 $time=strval(time());
 session_id($time.'x'.crc32($time));
 session_start();}
