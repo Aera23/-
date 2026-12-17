@@ -4,7 +4,8 @@ $time=strval(time());
 session_id($time.'x'.crc32($time));
 session_start();}
 #CSRF
-if($_SERVER['REQUEST_METHOD']=='POST'&&(parse_url($_SERVER['HTTP_REFERER'],PHP_URL_HOST)!=$_SERVER['HTTP_HOST']||!str_contains($_SERVER['HTTP_REFERER'],'.php'))){exit('<mark>CSRF prevention</mark>');}
+$path=parse_url($_SERVER['HTTP_REFERER']??'',PHP_URL_PATH);
+if($_SERVER['REQUEST_METHOD']=='POST'&&(parse_url($_SERVER['HTTP_REFERER']??'',PHP_URL_HOST)!=$_SERVER['HTTP_HOST']||($path!='/28.php'&&$path!='/g3.php'))){exit('<mark>CSRF prevention</mark>');}
 $m='<mark>Can\'t write</mark>';
 function pint($p,$l=0){print($p);file_put_contents('fail28.old',time().','.$l.'|',8);}
 
@@ -51,14 +52,13 @@ if(isset($_GET['a'])&&$_GET['a']=="a"){file_put_contents("crc.txt",$_POST['crc']
 if(file_exists($hpu)){
 if(isset($_COOKIE['name'])&&($_COOKIE['name']==file_get_contents($hpu)||npr($_COOKIE['name'])==file_get_contents($hpu))){file_put_contents("crc.txt",$_COOKIE['name'].date(".H:i:s.|"),8);hex();exit('<meta http-equiv="refresh" content="4">');}
 if(file_get_contents($hpu)=='"'&&!isset($_COOKIE['9u9dyi'])&&strpos(file_get_contents("whitelist.txt"),$_POST['crc'])===false){file_put_contents("crc.txt",$_COOKIE['name'].date(".H:i:s.|"),8);hex();exit('<meta http-equiv="refresh" content="4">');}}
-if(isset($_POST['name'])){setcookie("name",trim($_POST['name']),time()+76400);}
+if(isset($_POST['name'])){setcookie("name",$_POST['name'],time()+76400);}
 if(empty($_POST['name'])&&!empty($_POST['comment'])){$_POST['name']=' ';}
 if(isset($_SESSION['diff'])&&$_SESSION['diff']!=$_COOKIE['name']){$_SESSION['safe']=npr($_COOKIE['name']);$_SESSION['diff']=$_COOKIE['name'];$_SESSION['names']=($_SESSION['names']??'').$_COOKIE['name'].'򙦙';
-if(substr_count($_SESSION['names'],'򙦙')>16){$_SESSION['diff']="";pint('<mark>$</mark>');}
+if(substr_count($_SESSION['names'],'򙦙')>16){$_SESSION['diff']="";pint('<mark>$</mark>',__LINE__);}
 }
 if(isset($_COOKIE['name'])){$safe=$_SESSION['safe']??npr($_COOKIE['name']??$_POST['name']??'');$_SESSION['diff']=$_COOKIE['name'];}
 if(empty($_SESSION['safe'])){$_SESSION['safe']=$safe;}
-if(in_array($safe,['Mia','rack','Maple','Zesty','50Cent','Aera23','Anonymo','CatsWhoAreTrippin'])){$_COOKIE['9u9dyi']='t';}
 
 
 #HOTPATCHES!
@@ -125,7 +125,7 @@ if(isset($_GET['b'])&&$_GET['b']=="d"){$t='';$file=db("1id8sjl.txt");$count=coun
  elseif(str_contains($_POST['comment'],'/m ')){$_POST['comment']='/m ';}
  else{unset($_POST['comment']);}
 
-pint("<mark>Spam?</mark>");}}
+pint("<mark>Spam?</mark>",__LINE__);}}
 
 #Filtering spam
 if(!empty($_POST['comment'])){$token=crc32($_REQUEST['t']);
@@ -141,14 +141,14 @@ if(!empty($_POST['comment'])){$token=crc32($_REQUEST['t']);
   elseif(str_contains($_POST['comment'],'/m ')){$_POST['comment']='/m ';}
   else{unset($_POST['comment']);}
 
-  pint("</span><mark>Spam?</mark>");
+  pint("</span><mark>Spam?</mark>",__LINE__);
 }}
 
 if(isset($_GET['b'])&&$_GET['b']=="c"&&isset($_COOKIE['9u9dyi'])){
 $e=$_POST['del'];file_put_contents("whokicked.txt",htmlspecialchars($_COOKIE['name'])) or pint($m,__LINE__);
 if(isset($e)){@unlink(''.$e.'.cache');}
 $e=explode(".v",$e)[0];
-file_put_contents($hpu,$e) or pint('<mark>Write Empty/Fail!</mark>');
+file_put_contents($hpu,$e) or pint('<mark>Write Empty/Fail!</mark>',__LINE__);
 file_put_contents("9u9dyi",'k|'.$_COOKIE['crc'].'|'.date("m-jS H:i:s|").$_COOKIE['name'].'|'."$e\n",FILE_APPEND);
 #Ideally, there will be a loop to clean all messages from that user, mark the lines as [redacted ###] and store it so it can be restored or read if needed. I won't implement it though
 exit("<meta http-equiv='refresh' content='1 28.php?b=b'><h3><mark>Kicked $e</mark></h3>");}
@@ -161,7 +161,7 @@ if(isset($_POST['a'])){$postl=$_POST['l'];$_POST=str_replace('|','',$_POST);$_PO
 function ks($old,$curr,$new){
 if(empty($curr)){return $new;}
 $curr=htmlspecialchars_decode($curr);
-if($old==$curr&&$old!=$new){echo 'Updated '.htmlspecialchars($old).' to '.$new.'<br>';return $new;}
+if($old==$curr&&$old!=$new){echo 'Updated '.htmlspecialchars($old).' to '.htmlspecialchars($new).'<br>';return $new;}
 elseif($old!=$curr&&$old==$new){echo 'Someone updated '.htmlspecialchars($old).' to '.$curr.'<br>';return $curr;}
 elseif($old==$curr&&$old==$new){return $old;}
 elseif($old!=$curr&&$old!=$new){echo 'Note: '.htmlspecialchars($curr).' was overwritten with '.htmlspecialchars($new).'!<br>';return $new;}
@@ -171,7 +171,7 @@ file_put_contents("config.txt",htmlspecialchars(htmlspecialchars_decode(ks($_POS
 if(isset($_POST['e'])&&$_POST['e']!=file_get_contents("canary.txt")){(file_put_contents("canary.txt",$_POST['e']) and print('<br>Saved canary')) or pint($m,__LINE__);}
 if(isset($_POST['l'])&&$_POST['l']!=file_get_contents("../filter")){(file_put_contents("../filter",$_POST['l']) and print('<br>Saved filter')) or pint($m,__LINE__);}
 echo'<!DOCTYPE html><html>'.$v.'<style>button:hover,a:hover{color:#0af}button,input{background:#000;color:#fff;border-radius:8px;padding:0.4em;margin:0.2em;border:2px solid #050}button:hover,input:hover{border:2px solid #080}
-.ct{text-align:center}html{margin:3em;font-family:sans-serif}*{background:#000;color:#0af}b,h2{color:#0cf}form{display:inline}textarea{padding:0.3em;border-radius:10px;word-break:break-all}table,td,tr{border:2px solid #030;padding:0.4em;border-collapse:collapse}.on{color:#0f0}.on::before{content:"✔ "}.off::before{content:"✖ "}</style>'.$v.'<h2>'.$q.' Config <a href="28.php"><button style="display:inline">BACK</button></a></h2>
+.ct{text-align:center}html{margin:3em;font-family:sans-serif}*{background:#000;color:#0af}b,h2{color:#0cf}form{display:inline}textarea{padding:0.3em;border-radius:10px;word-break:break-all}table,td,tr{border:2px solid #030;padding:0.4em;border-collapse:collapse}.on{color:#0f0}.on::before{content:"✔ "}.off::before{content:"✖ "}</style>'.$v.'<h2>'.colx($config[2]).' Config <a href="28.php"><button style="display:inline">BACK</button></a></h2>
 <a href="28.php?'."9u9dyi".'=t">Pls BOOKMARK admin link!</a><br><br><form action="" method="post" id="f">
 <table>
 <tr><td><b>Name of chat:</b><input name="oc" type="hidden" value="'.$config[2].'"></td><td><input name="c" value="'.$config[2].'" size="22"></td></tr>
@@ -249,7 +249,7 @@ $i++;
 preg_match('/color:#.{6}/m',file_get_contents($name),$matches);$co=$matches[0]??'';
 $name=str_replace('.cache','',str_replace('.visit','',str_replace('','',$name)));
 if($name=='Zesty'){$qq-=99999;}
-if(!empty($_COOKIE['9u9dyi'])){$p='<tr><td><form action="28.php?b=c" method="post" style="display:inline"><button name="del" value="'.$name.'.visit" class="t">'.(($name!='0000')?(($name==$safe)?'⚠️':'❌'):'⚠️').'</button></button></form></td><td style="text-align:center;'.$co.'">';}else{$p='<tr><td style="text-align:center;'.$co.'">';}
+if(!empty($_COOKIE['9u9dyi'])){$p='<tr><td><form action="28.php?b=c" method="post" style="display:inline"><button name="del" value="'.$name.'.visit" class="t">'.(($name!='0000')?(($name==$safe)?'👤':'❌'):'⚠️').'</button></button></form></td><td style="text-align:center;'.$co.'">';}else{$p='<tr><td style="text-align:center;'.$co.'">';}
 $arr[]=$p.$name.'</td><td style="text-align:center">'.str_replace("3 ", "31 ",str_replace(date("jS"),"",str_replace(date("m-"),"",$time.'<span class="x"></td><td style="text-align:right;'.premium($qq).'"><a href="28.php?f='.$name.'.visit&i='.max($qq-600,0).'" target="_blank">'.number_format((($name=='Anonymo')?($qq+50000):$qq)))))."</a></td>
 </tr>";}else{break;}}unset($tt);
 $tt=[''];$z=0;foreach($arr as $str){if($z<($config[9]??12)){$tt[]=$str;}$z++;}
@@ -294,12 +294,12 @@ $comment=trim($_POST['comment']);
 #Prevent multiple submissions within 2s of last one
 if(!file_exists("".$_POST['crc'])){file_put_contents("".$_POST['crc'],$_SERVER['REQUEST_TIME_FLOAT']) or pint($m,__LINE__);}
 elseif(($_SERVER['REQUEST_TIME_FLOAT']-1)>file_get_contents("".$_POST['crc'])){file_put_contents("".$_POST['crc'],$_SERVER['REQUEST_TIME_FLOAT']) or pint($m,__LINE__);}
-else{file_put_contents("".$_POST['crc'],$_SERVER['REQUEST_TIME_FLOAT']);pint("<a href='28.php?b=d'><mark>Error F</mark></a>");unset($_POST['comment']);}
+else{file_put_contents("".$_POST['crc'],$_SERVER['REQUEST_TIME_FLOAT']);pint("<a href='28.php?b=d'><mark>Error F</mark></a>",__LINE__);unset($_POST['comment']);}
 
 if(empty($_COOKIE['9u9dyi'])){$_POST['comment']=str_replace('/m ','',$_POST['comment']);}
 
-$me=strpos($_POST['comment'],'/me ');
 #Prepare messages
+$me=strpos($_POST['comment'],'/me ');
 if($me!==0&&$me!==2&&$me!==3&&$me!==8){$txt=process($_POST['name'],$find,$change,$config)." - ".process($comment,$find,$change,$config);}
 else{$txt=process($_POST['name'],$find,$change,$config).str_replace('/me ',' ',process($comment,$find,$change,$config));}
 if(strpos($_POST['comment'],'/aiprompt')===0){
@@ -367,14 +367,14 @@ echo"<mark>$e</mark>";}}}
 #Backend beep
 if(str_starts_with($_POST['comment']??'',"/t")){
 if(file_exists('beep.txt')){
-if(function_exists('system')){
-system("ffplay '/media/peplive/1844AEA344AE82DC/Aera23/Downloads/files/X-t.mp3' -autoexit -nodisp");echo'<mark>Triggered beep</mark><audio src="X-t.mp3" autoplay controls></audio>';}else{echo"<mark>Beep disabled (will be enabled later, press play to hear it locally)<audio src='X-t.mp3' controls></audio></mark>";}}
-else{echo '<mark>system() is unavailable for beeping</mark>';}$z=4;}
+if(function_exists('system')){#4d1h25m
+system("ffplay '/media/peplive/1844AEA344AE82DC/Aera23/Downloads/files/X-t.mp3' -autoexit -nodisp");echo'<mark>Triggered beep - Prize: Summon Aera23?</mark><audio src="X-t.mp3" autoplay controls></audio>';}else{echo'<mark>system() is unavailable for beeping</mark>';}}
+else{echo"<mark>Beep disabled (will be enabled later, press play to hear the prize)<audio src='X-t.mp3' controls></audio></mark>";}$z=4;}
 
 if(str_starts_with($_POST['comment']??'',"/math ")){
 if(file_exists('activate/math.php')){$_GET['i']=str_replace(' ','',str_replace('/math ','',htmlspecialchars($_POST['comment'])));
 include('activate/math.php');$txt=$txt.'<br><mark>'.$a.'</mark>';}
-else{echo '<mark>activate/math.php is unavailable. Contact aera23 for assistance.</mark>';}}
+else{echo'<mark>activate/math.php is unavailable. Contact aera23 for assistance.</mark>';}}
 
 #Writing
 if($z==5){$e='';
@@ -400,7 +400,7 @@ if(strlen($_POST['comment'])==8||strlen($_POST['comment'])==7){$z=4;}
 $write="/pm ".$matches[1].$_POST['crc']."-^!<b><u>PM</u></b>--".$write;
 
 if(isset($_POST['rpl'])&&isset($e)&&!empty($line)&&strpos($file[$line],$e)!==false){
-$file[$line]=$write."\n";file_put_contents("1id8sjl.txt",implode('',$file),LOCK_EX) or pint($m,__LINE__);}#Editing
+$file[$line]=$write."\n";file_put_contents("1id8sjl.txt",implode('',$file),LOCK_EX) or pint($m,__LINE__);}#Editing PM
 elseif($z!=4){$cf=fopen('1id8sjl.txt','a') or pint($m,__LINE__);
 flock($cf,LOCK_EX);fwrite($cf,$write) or pint($m,__LINE__);fclose($cf);}}
 
@@ -491,7 +491,7 @@ var n=0;
 function sync(){n+=2;
  var xhttp = new XMLHttpRequest();
  xhttp.timeout=10000;
- xhttp.ontimeout = (e) => {}
+ xhttp.ontimeout=(e)=>{}
  xhttp.onreadystatechange=function() {
   if (this.readyState==4&&this.status==200){
    document.getElementById("ti").innerHTML=this.responseText;}};
@@ -520,7 +520,7 @@ echo'<input type="submit" onclick="window.navigator.vibrate(10);" value="Send"><
 else{if(isset($_COOKIE['9u9dyi'])&&!isset($_GET['9u9dyi'])){echo' <form action="28.php" style="display:inline"><input type="submit" name="a" value="Settings"></form>';}
 
 echo'<style>#show,#utc,.content,#lo{display:none}
-#show:checked~.content{display:block !important}label u{color:#0af;background:#400}label u:hover{color:#afa}
+#show:checked~.content{display:block !important}label u{color:#0af;font-size:1.1em}label u:hover{color:#afa}
 show,.hidden{display:block;font-family:sans-serif !important}#show:checked~.hidden{display:none}#bl{background:#000;font-family:monospace !important;font-size:1.3em}
 #utc:checked~.g{opacity:1 !important}.g{opacity:0.01}
 #lo:checked~#tx{display:none !important}*{font-family:sans-serif}.x{font-size:16px;font-weight:bold}
@@ -529,7 +529,7 @@ show,.hidden{display:block;font-family:sans-serif !important}#show:checked~.hidd
 &gt; Last Online is based on browser refresh, which can mislead if a user leaves their tab open while AFK, or their browser stops refreshing due to temporary network timeout.</span>
 <p style="color:#8e8">
 <mark style="background:#600;color:#8f8">PROTECT your nick with nickprotect! Helps prevent impersonation | Syntax:/np codename | (type /nick and /np1 for more info)</mark><br>
-Emojis and commands: :alien: :books: :tree: :book: :kiss: :dog: :fire: :ice: :cash:<br><i style="color:#afa">MORE: :bat: :egg: :taco: :eggplant: :rocket: :ghost: :elephant: :snail: :lips: :pumpkin: :xmas: :bird: :lovedock: :docking: :spacedock: :miii:</i><br><span style="color:#e6e">:shrug: /shrug :goat: :rainbow: /wow /symbols :cat: :music: :shroom: /me, /dice, <mark style="color:red;background:#400"><3</mark>, <mark>:)</mark>, <mark>:3)</mark> , <mark>XD</mark>, <mark>^.^</mark>, <mark>*.*</mark>, <mark>*-*</mark></a>, :panda: :fox: :duck:</span></p>';if(file_exists('beep.txt')){
+Emojis and commands: :alien: :books: :tree: :book: :kiss: :dog: :fire: :ice: :cash:<br><i style="color:#afa">MORE: :bat: :egg: :taco: :eggplant: :rocket: :ghost: :elephant: :snail: :lips: :pumpkin: :xmas: :bird: :lovedock: :docking: :spacedock: :miii: :whirl: :clock: ``code``</i><br><span style="color:#e6e">:shrug: /shrug :goat: :rainbow: /wow /symbols :cat: :music: :shroom: /me, /dice, <mark style="color:red;background:#400"><3</mark>, <mark>:)</mark>, <mark>:3)</mark> , <mark>XD</mark>, <mark>^.^</mark>, <mark>*.*</mark>, <mark>*-*</mark></a>, :panda: :fox: :duck:</span></p>';if(file_exists('beep.txt')){
 echo'"/t" sends a server beep to the server laptop. It can be disabled when I\'m unable to hear it, resting/sleeping, etc.<br>';}
 if(($config[5]&1)==1||isset($_COOKIE['9u9dyi'])){echo'"/fa test1|test2 " (with space at the end) autoreplaces test1 with test 2<br>"/fl" lists the autoreplacements in a tiny frame<br>
 "/fr 1" removes the first replacement<br>
@@ -556,10 +556,10 @@ $bo[0]='class="v" src="28.php?b=d" name="d" id="d" style="height:10em"';
 $bo[1]='name="aa" src="28.php?a=a" autofocus style="width:99%;height:42em" id="aa"';
 $bo[3]='<iframe id="tx" style="float:right" src="28.php?b=b"></iframe>';$bo[2]='';}
 
-echo'<p style="display:inline">Please bookmark me <mark>:)</mark></p><br>'.$bo[3].'<iframe '.$bo[0].'></iframe><br><b style="color:#afa"><a href="28.php?a=a" target="aa">🔄 messages</a> | <a href="28.ph'.(isset($_GET['bottom'])?'p':'p?bottom=1').'">🔁 Flip</a></b><br><iframe '.$bo[1].'></iframe>'.$bo[2].'</body></html>';exit;}}
+echo'<p style="display:inline">Please bookmark me <mark>:)</mark> (prize is non-monetary)</p><br>'.$bo[3].'<iframe '.$bo[0].'></iframe><br><b style="color:#afa"><a href="28.php?a=a" target="aa">🔄 messages</a> | <a href="28.ph'.(isset($_GET['bottom'])?'p':'p?bottom=1').'">🔁 Flip</a></b><br><iframe '.$bo[1].'></iframe>'.$bo[2].'</body></html>';exit;}}
 
 else{if(!isset($_COOKIE['col'])){$_COOKIE['col']='#88ff88';}function pt($a,$i,$j=null){$a=str_replace('``','',$a);
-$z='</button></form>';$e=$_POST['crc']."-";$b='';if(strpos($_SERVER['HTTP_USER_AGENT'],'obile')!==false){$a=str_replace('-3em','-2em',str_replace('float:right','width:95vw',str_replace('<br><bu','<br><br><br><bu',$a)));}
+$z='</button></form>';$e=$_POST['crc']."-";$b='';if(str_contains($_SERVER['HTTP_USER_AGENT'],'obile')){$a=str_replace('-3em','-2em',str_replace('float:right','width:95vw',str_replace('<br><bu','<br><br><br><bu',$a)));}
 if(isset($_COOKIE['9u9dyi'])){$v=$i;}else{$v=str_pad(strval($i%1000),3,"0",STR_PAD_LEFT);}
 if(($i&1)==0){$b.='<form action="28.php?b=d'.((isset($_COOKIE['n'])&&$_COOKIE['n']!=1)?'&show=1':'').'" method="post" target="d"><button name="reply" title="Reply" value="'.$i.'" class="z"'.(isset($j)?' disabled':'').'>'.(isset($j)?'🗄️':'↩️').'<b>'.$v.'</b></button></form>';}
 $btn=' <form action="" method="post"><button name="del" value="'.$i.'" class="';
@@ -641,12 +641,12 @@ echo'<script>window.parent.document.title = "'.$sym.' '.$time.'";</script>';
 echo'<mark style="display:inline">'.$sym.' *</mark>';}
 echo'<pre style="word-wrap:break-word;line-height:1.1;background:#000 !important;margin-top:-0.1em"><a href="canary.txt" target="_blank">'.htmlspecialchars_decode($config[3]).'</a><br>';
 
-echo '<form action="?a=a" method="post"><button name="n" value="n" class="y" style="color:#f00;background:#400">Stop chat for 2m</button> | "/t" server-side beep command '.(file_exists('beep.txt')?'on':'off').' (for now)</form><br>';
+echo '<form action="?a=a" method="post"><button name="n" value="n" class="y" style="color:#f00;background:#400">Stop chat for 2m</button> | "/t" for a prize... o'.(file_exists('beep.txt')?'n (not between 13 and 22 utc)':'ff (for now)').'</form><br>';
 
 if(!empty($_POST['n'])&&!empty($_SESSION['safe'])&&($_SESSION['time']??0)+180<time()){file_put_contents('es.txt',$_SESSION['safe'].'|',8);
 echo '<mark>Activated partial stop.</mark><br>';$_SESSION['time']=time();}
 
-if(@filemtime('es.txt')+120>time()){$b=8;echo'<mark>System has stopped.<br></mark>';}
+if(@filemtime('es.txt')+120>time()){$b=10;echo'<mark>System has stopped.<br></mark>';}
 
 if(isset($_COOKIE['9u9dyi'])){$v='*';}else{$v='';}
 if(isset($_COOKIE['name'])&&empty($_GET['q'])){
@@ -662,7 +662,7 @@ $i=$time;$check = explode(',',$_COOKIE['ign']??'/x ');$chkt=explode(',',$ignore?
 
 while($i>=max(0,$time-$b)){$ok=1;
 #Ensure the blacklist doesn't apply to self, then apply it
-foreach($chkt as $ign){if(!empty($ign)&&isset($file[$i])&&strpos($file[$i],$ign)!==false&&stripos($file[$i],crc().'-')===false){$ok=-1;}}
+foreach($chkt as $ign){if(!empty($ign)&&isset($file[$i])&&strpos($file[$i],$ign)!==false&&stripos($file[$i],$_POST['crc'].'-')===false){$ok=-1;}}
 foreach($check as $ign){if(!empty($ign)&&isset($file[$i])&&strpos($file[$i],$ign)!==false){$ok=-1;}}
 if($ok==-1){$b+=2;$i-=2;continue;}
 #M/PM/CRC checks
