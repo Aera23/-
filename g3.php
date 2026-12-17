@@ -17,9 +17,9 @@ $max=count($txt);
 $q="<b style='text-shadow:0.5px 0.5px #090,-0.5px -0.5px #090'>";
 $mt=time()%20;
 if(function_exists('mb_str_split')){$split = mb_str_split($phrase,1);$i=0;
-foreach($split as $sp){$q.=str_replace("$",$sp,str_replace(" sty","<span sty",$txt[$i+$mt]));$i++;}}
+foreach($split as $sp){$q.=str_replace("$",htmlspecialchars($sp),str_replace(" sty","<span sty",$txt[$i+$mt]));$i++;}}
 else{
-for($i=0;$i<min(strlen($phrase),$max);$i++){$q.=str_replace("$",$phrase[$i],str_replace(" sty","<span sty",$txt[$i+$mt]));}}$q.='</b>'; return $q;}
+for($i=0;$i<min(strlen($phrase),$max);$i++){$q.=str_replace("$",htmlspecialchars($phrase[$i]),str_replace(" sty","<span sty",$txt[$i+$mt]));}}$q.='</b>'; return $q;}
 
 /*if(($_GET['b']??'d')!='d'){
 echo '<mark>Unlicensed software. Activate at <a style="color:#00f" href="https://aera23.net/activate" target="_blank">https://aera23.net/activate</a></mark>';}*/
@@ -29,8 +29,8 @@ echo '<mark>Unlicensed software. Activate at <a style="color:#00f" href="https:/
 #'#((https?://)?((?:[^\s(<>]+\.)+([a-z]{1}[a-z]{1,11}|\d{1,3})(/?[a-z0-9\._/~%\-\+&\#\?!=\(\)@]*)?)(\S{0,})?)#i';
 $_POST['regex']='/(http[^\s<]*[^\s<])/i';
 
-function npr($e){#Nickprotect
-trim($e);if(file_exists("1id8sjl.txt.old")){
+function npr($e){$e=trim($e);#Nickprotect
+if(file_exists("1id8sjl.txt.old")){
 $file=file("1id8sjl.txt.old");foreach($file as $filter){$f=explode("|",str_replace("\n","",$filter));$ee[]=$f[0]??'&27;';$xx[]=substr($f[1]??'&27;',0,-1);}}
 
 if(!file_exists('config.txt')){include('setup.php');exit;}
@@ -40,7 +40,7 @@ if(str_contains($_SERVER['REQUEST_URI'],"/g3.php/")){exit('<meta http-equiv="ref
 #Common functions, etc
 if(isset($ee)&&isset($e)){$av=0;
 foreach($ee as $ees){if(strlen($e)===strlen($ees)){$e=str_replace($ees,$xx[$av],$e);}$av+=1;}
-}return trim($e);}
+}return $e;}
 function highlighter($e){$e=str_replace('&#039;',chr(31),$e);$e=str_replace('@','@&&&',$e);$pa=explode("@",$e);$c='';
 foreach($pa as $part){
  $a=str_replace('&&&','@',$part);
@@ -87,12 +87,17 @@ function checkuser($n){
    if(!file_exists(strtr(str_replace('alkaline',chr(29),npr($n)),":?/\\*|<> '","_________").'.visit')){return false;}}
  return true;}
 
-function chkb($n){$m=$n[1];$c=substr_count($m,'/');
+function chkb($n){$m=htmlspecialchars_decode($n[1]);$c=substr_count($m,'/');
 if($c<1){return $m;}
 #$slash=substr_count($m,'/');if($slash<2){return $m;}
 $end='';$last=substr($m,-1,1);
-if(in_array($last,['!','.',',',':'])){$m=substr($m,0,-1);$end=$last;}
-$m=htmlspecialchars(urldecode(htmlspecialchars_decode($m)));
+if(in_array($last,['!','.',',',':','"'])){$m=substr($m,0,-1);$end=$last;}
+
+#no-op if no idn exists
+if(!function_exists('idn_to_utf8')){function idn_to_utf8($n){return $n;}}
+
+$idn=parse_url($m,PHP_URL_HOST);
+$m=htmlspecialchars(str_replace($idn,idn_to_utf8($idn)??$idn,urldecode($m)));
 $b='<a href="'.$m.'" target="_blank">'.$m.'</a>'.$end;
 $ok=substr_count($m,'(')-substr_count($m,')');
  if($ok===0){return $b;}
@@ -100,7 +105,8 @@ $ok=substr_count($m,'(')-substr_count($m,')');
  else{return $b.'<mark>Inequal brackets</mark>';}}
 
 function process($e,$find,$change,$config)
-{if(isset($_POST['name'])&&$e==$_POST['name']){$e=substr($e,0,min(strlen($e),50));}
+{$e=preg_replace('/[ ]{2,}/i',' ',$e);
+if(isset($_POST['name'])&&$e==$_POST['name']){$e=substr($e,0,min(strlen($e),50));}
 $e=str_replace(';)','*WINKY',$e);
 $e=str_replace('\\','/bk',$e);
 $e=htmlspecialchars($e);
@@ -203,13 +209,15 @@ echo'<audio autoplay src="data:audio/mpeg;base64,SUQzBABAAAAAZQAAAAwBIAUKOn0nKUN
 </audio>';}
 function pn(){
 echo'<audio autoplay><source src="data:audio/mpeg;base64,SUQzBABAAAABBwAAAAwBIAUOATZ+OlRYWFgAAAAQAAAAQ09NTQBwaXRjaCBkb3duQ09NTQAAAA8AAAAAAAAAcGl0Y2ggZG93bkNPTU0AAAAPAAAAWFhYAHBpdGNoIGRvd25UWUVSAAAABQAAADIwMjVURFJDAAAABQAAADIwMjVUUEUxAAAABwAAAEFlcmEyM//jGMQADFjd5AFMEAGaUpTb2OBLJ9lnHYlk9CBuI8dOOxLBuBMAAKHTs/SCAOiGAIBxQ2vfoscvNKU698Dh6v/8e4V5nHDVLP/jGMQJD1jGYAGdMABvr7OTRuwMAIYglXm9AVAwwWKNOtXdrMyTB8wACASAyLnZijGG4GiQKyMZub+adGdgo6a9Ve8/uu/vmf/jGMQGDUiaWAHdAAFyvyl/cqgx9G7uWDgMAwTGKqRGZHSm2xfmQQ+mF4YGGIPGB4AOXdvXL9q3c3atzKrS0n+qHmOrDQ8BKP/jGMQLDtieTABG+kDie6XgNEQAXGh6p/v4ZvePJi4FhhYEBhiIIwAJdxw4xv99q3BJWLI79P////////IVnuePpUOG56ngtf/jGMQKD0iWTABG/ECUqJLvTACwmYPUG2ouwYa4PxgQALqBmA4AGYEQF6cb5SK9nYqpO51/0idv///+////1Amq6J+xVdIBDf/jGMQHDTiCVAAWfEDTqBv6Yb5mVGteF+YrQEhgFgHmAWACDAJDANAufuUDg+EBA7/3////5j///5s5Iv2ghu487jA0EMxa0P/jGMQNDKCGVAAO+iSMTFSQd1z2qixUkzAQBi3BQJQgAlQiBrAeLn0VNR/////////5Vf/X6///9d1vmGrNO6zMxgEGGgAZkv/jGMQVDMCCVAFcAABQdAEZ10jmFQaWjAIhQPTXhsgAXhr//////////Un//+b+k//1/UwTE7u5KCACCgyrQ03ZBY/6LiEYK//jGMQdFBDOWAGcKAAV02CiBIdsU6FAe3FpsZ/AMXOoueURYd6AfCIEGHhEePfBBQYKAKeV/Sh5eT9dvfw/NXIV///+N4fRs//jGMQHDFi5zAHPAAAF7qz6LRiOYnR1PyUi4rR+lxVLchzM2obGgva4tvMHYl1/EWIix6o8IsRKTEFNRTMuMTAwqqqqqqqqqg==" /></audio>';}
+
 function makesum($j){$e=100+($j%900);return $e;}
 function filter($e,$config){unset($config);$config=explode("|",file_get_contents("config.txt"));
+$e=preg_replace('/[ ]{2,}/i',' ',$e);
 if(file_exists($config[10]??'../filter')){$x=explode("|",file_get_contents($config[10]??'../filter'));}
 else{$x=[];}
 if($e=='pedo'||$e=='sex'||$e=='cp'){$e='*FILTER_3REP';}
 if(preg_match('/([a-zA-Z0-9][ -]){5,}/i',$e,$m)){$e='*FILTER_SPACED_OUT';}
-if(!str_contains($e,'/')&&preg_match('/[0-9 ]{10,13}/i',trim($e),$m)){$e='*FILTER_PHONE_NUM';}
+if(!str_contains($e,'/')&&preg_match('/[0-9 ]{10,13}/i',$e,$m)&&!preg_match('/[0-9 ]{14,}/i',$e,$m)){$e='*FILTER_PHONE_NUM';}
 if(preg_match('/(\d+\/)?\d+[A-F]?\s[A-z]+\s(St|Av|Dr|Rd|Ct|Cr|Tce|Blvd|Street|Ave|Avenue|Drive|Court|Crescent|Crt|Lane|Terrace|Boulevard) /i',$e,$m)&&!str_contains($e," to la")){$e='*FILTER_ADDR';}
 if(preg_match('/(.{20,})\g{1}\g{1}/i',$e,$m)){$e='*FILTER_3REP';}$prod=0;
 foreach($x as $y){
@@ -343,7 +351,7 @@ echo'</style>
 //Randomise whether CAPTCHA wants first or last letters
 if("%^^"!="%^"."%"){$sl=4;$size=3;}
 else{$sl=(mt_rand()%3);}
-if($sl==4){$ex='🤗😁';echo' 🐳 Use this leaked password: '.svg($a,$cfi,$e).'</'.$tag[time()%3].'>';}
+if($sl==4){$ex='🤗😁';echo' 🐳 2fa code: '.svg($a,$cfi,$e).'</'.$tag[time()%3].'>';}
 elseif($sl==1){echo $text[mt_rand(0,4)].'<br>';$size=3;
 $ex='Example: "type the last 3 characters of sefa" = "efa"';
 echo svg(base_convert(mt_rand(0,35),10,36).$a,$cfi,$e).'</'.$tag[time()%3].'>';}
