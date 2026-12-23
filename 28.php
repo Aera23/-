@@ -628,7 +628,7 @@ $e.='<mark class="ref" style="background:#000;color:'.$cfi.'">'.(time()%60).'<sp
 echo'<meta http-equiv="refresh" content="'.$sec.' ?a=a&t='.$time.(!empty($_GET['q'])?'&q='.htmlspecialchars($_GET['q']):'').'">';
 
 #Anti boosting, use exit to enforce
-if(is_dir('/mnt')){$sess='/mnt/'.crc32($_COOKIE['name'])%1000;
+if(is_dir('/tmp')){$sess='/tmp/'.crc32($_COOKIE['name'])%1000;
 if(!file_exists($sess)){file_put_contents($sess,time()) or pint($m,__LINE__);}
 elseif(time()-file_get_contents($sess)<4&&($a??2)!=1){echo'<mark>Pls wait 4s and/or close excess chat tabs</mark><br>';file_put_contents('fault28.old',htmlspecialchars($_COOKIE['name']),8);unset($_COOKIE['name']);}
 else{file_put_contents($sess,time()) or pint($m,__LINE__);}
