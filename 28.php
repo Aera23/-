@@ -5,7 +5,7 @@ session_id($time.'x'.crc32($time));
 session_start();}
 #CSRF
 $path=parse_url($_SERVER['HTTP_REFERER']??'',PHP_URL_PATH);
-if($_SERVER['REQUEST_METHOD']=='POST'&&(parse_url($_SERVER['HTTP_REFERER']??'',PHP_URL_HOST)!=$_SERVER['HTTP_HOST']||($path!='/28.php'&&$path!='/g3.php'))){exit('<mark>CSRF prevention</mark>');}
+if($_SERVER['REQUEST_METHOD']=='POST'&&(parse_url(str_replace(':'.$_SERVER['SERVER_PORT'],'',$_SERVER['HTTP_REFERER']??''),PHP_URL_HOST)!=$_SERVER['HTTP_HOST']||($path!='/28.php'&&$path!='/g3.php'))){exit('<mark>CSRF prevention</mark>');}
 $m='<mark>Can\'t write</mark>';
 function pint($p,$l=0){print($p);file_put_contents('fail28.old',time().','.$l.'|',8);}
 function rehost($a){$a=str_replace('.http://','.',$a);
