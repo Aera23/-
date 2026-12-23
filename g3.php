@@ -88,8 +88,8 @@ function checkuser($n){
  return true;}
 
 function chkb($n){$m=htmlspecialchars_decode($n[1]);$c=substr_count($m,'/');
-if($c<1){return $m;}
-#$slash=substr_count($m,'/');if($slash<2){return $m;}
+if($c<1){return htmlspecialchars($m);}
+#$slash=substr_count($m,'/');if($slash<2){return htmlspecialchars($m);}
 $end='';$last=substr($m,-1,1);
 if(in_array($last,['!','.',',',':','"'])){$m=substr($m,0,-1);$end=$last;}
 
@@ -97,7 +97,8 @@ if(in_array($last,['!','.',',',':','"'])){$m=substr($m,0,-1);$end=$last;}
 if(!function_exists('idn_to_utf8')){function idn_to_utf8($n){return $n;}}
 
 $idn=parse_url($m,PHP_URL_HOST);
-$m=htmlspecialchars(str_replace($idn,idn_to_utf8($idn)??$idn,urldecode($m)));
+try{$m=htmlspecialchars(str_replace($idn,idn_to_utf8($idn)??$idn,urldecode($m)));}
+catch(Throwable $e){$m=htmlspecialchars($m);}#3d19h22m
 $b='<a href="'.$m.'" target="_blank">'.$m.'</a>'.$end;
 $ok=substr_count($m,'(')-substr_count($m,')');
  if($ok===0){return $b;}
