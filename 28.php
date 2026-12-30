@@ -40,6 +40,7 @@ print($v.'<mark>Command sent: '.($cmd[(int)$_GET['d']]??'[invalid]').'</mark>');
 $ok='2';function qq(){return 'background:#000';return'background:radial-gradient(#00'.(strpos($_SERVER['HTTP_USER_AGENT'],'bile')?'4,#040,#400)':'2,#000,#200)');}
 #CAPTCHA
 function mr($n){exit('<meta http-equiv="refresh" content="0 g3.php?next=28.ph'.$n.'"><mark>CAPTCHA redirect</mark>');}
+if(!function_exists('chkx')){include_once('g3.php');}
 $ok=chkx();if($ok==1){}
 elseif($ok==2){if(($_GET['a']??'')=="a"){mr('p?a=a');}
 elseif(($_GET['b']??'')=='d'){$_SESSION['d']=$_POST['comment'];mr('p?b=d');}
@@ -60,7 +61,6 @@ if(substr_count($_SESSION['names'],'򙦙')>16){$_SESSION['diff']="";pint('<mark>
 }
 if(isset($_COOKIE['name'])||isset($_POST['name'])){$safe=$_SESSION['safe']??npr($_COOKIE['name']??$_POST['name']??'');$_SESSION['diff']=$_COOKIE['name'];}
 if(empty($_SESSION['safe'])){$_SESSION['safe']=$safe;}
-if(in_array($safe,['Mia','rack','Maple','Zesty','50Cent','Anonymo'])){$_COOKIE['9u9dyi']='t';}
 
 
 #HOTPATCHES!
