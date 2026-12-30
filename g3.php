@@ -4,10 +4,10 @@ $time=strval(time());
 session_id($time.'x'.crc32($time));
 session_start();}
 header('Cache-Control: must-revalidate');
-function hex(){return '<style>html{background:linear-gradient(270deg,#004,#400,#040,#004);}</style>';}
+function hex(){return '<style>html{background:linear-gradient(270deg,#004,#400,#040,#004)}::selection{color:#000;background:#0f6}</style>';}
 $hpu='unlock.txt';
 
-if(!isset($config)){$config=explode("|",file_get_contents("config.txt"));}
+if(!isset($config)){$config=explode("|",(file_exists("config.txt")?file_get_contents("config.txt"):file_get_contents("../config.txt")));}#7d23h15m
 function colx($phrase){$phrase=htmlspecialchars_decode($phrase);
 #Decompressing the random colours
 $k="'>$</span><span style='color:#";
@@ -261,10 +261,12 @@ return '<svg height="70" width="129" alt="- '.$x.' -">
 
 #Return 1 for valid cookie
 function chkx(){
-#Fixed poor validation ++
-if(isset($_COOKIE['crc'])&&isset($_COOKIE['o'])&&$_COOKIE['o']<time()&&crc32(base64_encode("9u9dyi".$_COOKIE['o']))==$_COOKIE['crc']){
- return "1";}
- elseif(isset($_GET['apikey'])&&$_GET['apikey']=="nrzknf.txt"){return "1";}
+#Fixed time-tolerant validation
+$gf=crc32("9u9dyi").".dat";
+if(isset($_COOKIE['crc'])&&isset($_COOKIE['o'])&&$_COOKIE['o']<time()&&time()-$_COOKIE['o']<35000&&crc32(base64_encode("9u9dyi".$_COOKIE['o']))==$_COOKIE['crc']){#22h23m
+ return"1";}
+ elseif(isset($_GET['apikey'])&&$_GET['apikey']=="nrzknf.txt"){return"1";}
+ elseif(file_exists($gf)&&((filemtime($gf)+20)>time())&&$_COOKIE['tempted']==file_get_contents($gf)){return"1";}
 else{return "2";}}
 
 #Redirection
